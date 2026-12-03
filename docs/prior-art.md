@@ -4,64 +4,76 @@ Non-normative. Last reviewed 2026-12-03. This is the maintainer's comparison, no
 
 ## How is Governed Objects different?
 
-Authorization engines such as OPA, Cedar or OpenFGA answer "is this allowed?". Governed Objects specifies what must be true of the business record around that answer (stable identity, accepted state, version checks, and a complete ordered history), as a written contract with a test suite that you can implement with those engines inside.
+Governed Objects does not introduce new primitives. Master data management, event sourcing, Kubernetes-style resources and platforms such as Palantir Foundry already provide canonical records, governed changes, version checks and ordered history. The project started from one of those comparisons: Kubernetes applies typed resources, an accepted state and checked changes to infrastructure, and Governed Objects asks what the same discipline looks like for business records.
 
-Portability is the point, even when only one application uses the record: its meaning, rules and history are designed to outlast the application, vendor or runtime that operates it.
+What Governed Objects attempts is to write those guarantees down as one open, vendor-neutral specification with a test suite, so that different runtimes and applications can provide the same behavior for a business record. Authorization engines such as OPA, Cedar or OpenFGA can make the decisions inside it.
+
+Portability is the point, even when only one application uses the record: its meaning, rules and history are designed to outlast the application, vendor or runtime that operates it. That remains unproven until an independently written runtime takes over a record with its complete history.
 
 It is an early experimental draft, with two separately written runtimes, both by the specification's maintainer, and no server, identity layer or normative interchange format yet.
 
 ## Summary
 
-| Related work | Mainly governs | Where it is ahead | Possible relationship |
+| Related work | What it already does | Where it is ahead | Possible relationship |
 |---|---|---|---|
-| Open Policy Agent | policy decisions | maturity, policy language | evaluator inside a runtime |
-| Cedar | authorization decisions | formal verification, analysis | evaluator inside a runtime |
-| Zanzibar, OpenFGA, SpiceDB | relationship-based permissions | scale, consistency | evaluator inside a runtime |
-| XACML | policy format and architecture | ratified standard | alternative evaluator |
-| Solid | web resource storage and access | wire protocol, identity | storage behind a runtime |
-| Hyperledger Fabric | shared state among separate parties | consensus, tamper evidence | alternative approach |
-| Event stores, CloudEvents | events | production maturity | history storage, notifications |
-| FHIR, OpenTravel | domain data and messages | adoption, domain depth | source of type shapes |
-| Apache Ossie | meaning of data | ecosystem, richer modelling | meaning layer alongside |
-| Temporal, BPMN | processes | durable execution, notation | drives operations |
-| MCP and MCP gateways | tool calls | works with existing systems today | front door |
-| Palantir Foundry Ontology | objects and actions in a platform | mature product | related commercial approach |
+| Master data management | golden records, source cross-references, per-field survivorship, stewardship | mature products, matching, connectors | the closest business analogue |
+| Kubernetes, Crossplane | typed resources, desired vs. observed state, version checks, drift repair | wire protocol, production providers | the original design analogy |
+| Palantir Foundry Ontology | typed objects, governed actions, action log, writeback | mature product | related commercial approach |
+| Event sourcing (Axon, Marten, KurrentDB), Datomic, immudb | checked commands, ordered history, replay, immutability | production frameworks, tamper evidence (immudb) | history implementation |
+| HL7 FHIR | versioned resources, version-aware updates, history, provenance | wire protocol, adoption | source of shapes and practice |
+| Open Policy Agent, Cedar, Zanzibar family | authorization decisions | maturity, verification, scale | evaluator inside a runtime |
+| XACML, AuthZEN | policy and decision-API standards | ratified standards | evaluator interface |
+| Solid, AT Protocol | data that outlives apps; AT Protocol migrates accounts between hosts | protocols, identity, real migration | the portability benchmark |
+| Macaroons, Biscuit, UCAN | delegation that can only narrow, cryptographically | offline verification | candidate identity and delegation layer |
+| Hyperledger Fabric, Daml | shared state with party authority | consensus, multi-party privacy | alternative for distrusting parties |
+| OASIS CMIS | vendor-neutral repository contract | ratified standard | earlier attempt at replaceable repositories |
+| Temporal, BPMN | processes | durable execution | drives operations |
+| MCP, gateways, CaMeL | agent tool calls and isolation | works today; formal isolation (CaMeL) | front door for agents |
+| Apache Ossie | meaning of data | ecosystem | meaning layer alongside |
 
 None of the possible relationships has been built or tested.
 
-## Authorization engines and policy standards
+## The closest analogues
 
-**[Open Policy Agent](https://www.openpolicyagent.org/docs)** is a general-purpose policy engine that separates policy decisions from enforcement. It is far more mature, and it has a real policy language. Governed Objects specifies authorization outcomes, not a policy language, so an engine like this can make the decisions inside a runtime.
+**Master data management** products such as [Informatica MDM](https://www.informatica.com/products/master-data-management.html), [Reltio](https://docs.reltio.com/en/objectives/resolve-potential-matches/potential-matching-at-a-glance/potential-matching-navigation/design-survivorship-rules/survivorship-rules) and [SAP Master Data Governance](https://www.sap.com/products/technology-platform/master-data-governance.html) keep a "golden record" for each customer, product or supplier, [cross-reference it to IDs in other systems](https://docs.reltio.com/en/objectives/model-data/data-modeling-at-a-glance/data-modeling-operation/define-crosswalks-for-data-sources/crosswalks), decide per field which source wins, and route doubtful changes to data stewards. Governed Objects' external observations, provider bindings and canonical authority describe much the same pattern. These products are mature and include matching and connectors that Governed Objects does not attempt. The difference is that Governed Objects specifies the behavior openly, for any runtime, rather than as one product's features.
 
-**[Cedar](https://docs.cedarpolicy.com/)** is an authorization policy language: given a principal, action, resource and context, it returns allow or deny. It is far ahead on assurance, with a [formally verified specification](https://www.cncf.io/projects/cedar/) and support for automated analysis. The Governed Objects specification names Cedar as a mechanism that may satisfy its authorization semantics.
+**[Kubernetes](https://kubernetes.io/docs/reference/using-api/api-concepts/)** gives every resource a type, a resource version for conditional updates, and [admission checks](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/) before changes are persisted. **[Crossplane](https://docs.crossplane.io/latest/managed-resources/managed-resources/)** extends this to external services: a resource records desired state, observes the provider's actual state, binds to the provider's own identifier and can repair drift. This was the original analogy for Governed Objects, which applies the same discipline to business records and adds a complete ordered history and governed relationships.
 
-**[Zanzibar](https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/)**, and systems it inspired such as **[OpenFGA](https://openfga.dev/docs/fga)** and **[SpiceDB](https://authzed.com/docs/spicedb/getting-started/discovering-spicedb)**, compute permissions from relationships, and are far ahead on scale and consistency. In Governed Objects, relationships are part of the record itself, versioned and kept in its history. Replication and relationship-dependent authorization are outside the current draft.
+**[Palantir Foundry Ontology](https://www.palantir.com/docs/foundry/action-types/overview)** has typed objects and links, [action types](https://www.palantir.com/docs/foundry/action-types/submission-criteria) that govern edits, an [action log](https://www.palantir.com/docs/foundry/action-types/action-log), [writeback to external systems](https://www.palantir.com/docs/foundry/action-types/webhooks), and [AI agents that act through governed actions](https://www.palantir.com/docs/foundry/chatbot-studio/tools). It is conceptually very close and far more mature as a product. Governed Objects is an open specification intended to work independently of any one vendor's platform.
 
-**[XACML](https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html)** is an OASIS standard for a policy language and an enforcement and decision architecture. Commentators have attributed its limited adoption to [verbosity and tooling](https://www.manning.com/preview/authorization-in-action/chapter-8) and to [the cost of retrofitting existing applications](https://raysinnema.blog/2013/05/08/is-xacml-dead/). The second is a real risk for this project too. The **[AuthZEN Authorization API](https://openid.net/specs/authorization-api-1_0.html)** standardizes how an application asks a decision point, and is a candidate way to connect engines.
+## History and change
 
-## Data, history and shared state
+In **event sourcing and CQRS**, with tools such as [Axon](https://docs.axoniq.io/axon-framework-reference/5.3/commands/command-handlers/), [Marten](https://martendb.io/scenarios/command_handler_workflow.html) and [KurrentDB](https://docs.kurrent.io/getting-started/concepts), a command handler checks a command before events are appended and can reject it, appends can require an [expected version](https://docs.kurrent.io/clients/dotnet/v1.4/appending-events.html), and state is rebuilt by replaying events. Governed Objects writes similar rules into a specification, and allows event sourcing without requiring it. [Datomic](https://docs.datomic.com/datomic-overview.html) keeps an immutable history of facts, and [immudb](https://immudb.io/) adds cryptographic tamper evidence, which Governed Objects does not have. [CloudEvents](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md) describes a common format for event metadata.
 
-**[Solid](https://solidproject.org/TR/protocol)** is the closest in motive: data that is independent of the applications using it. It defines a web protocol, identity and access control, which Governed Objects does not. Governed Objects concentrates on business lifecycle states, the rules for permitted change and a complete ordered history of accepted changes, which the Solid Protocol does not specify.
+**[HL7 FHIR](https://hl7.org/fhir/R5/http.html)** already gives healthcare resources logical identities, version identifiers, version-aware updates, per-resource history and separate [Provenance](https://hl7.org/fhir/R5/provenance.html) records, and servers declare what they support. Servers may choose how much versioning to support. FHIR also has a wire protocol and wide adoption. Governed Objects is domain-neutral and has no wire format; for healthcare, FHIR is the obvious foundation. **[OpenTravel](https://opentravel.org/)** defines travel messages and an object model.
 
-**[Hyperledger Fabric](https://hyperledger-fabric.readthedocs.io/en/latest/whatis.html)** and other permissioned ledgers also apply shared rules to shared state with [versions and history](https://hyperledger-fabric.readthedocs.io/en/latest/ledger/ledger.html). Fabric adds consensus, endorsement policies and cryptographic identity. Governed Objects has no consensus and no chain: one authority holds each object's history, and you have to trust whoever runs it. If the parties cannot, a ledger is the better fit.
+**[HTTP conditional requests](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.2)** already require a server to ignore preconditions when the request would fail for another reason, such as lacking authorization. Governed Objects' disclosure-safe rejection rule addresses a related concern at the level of governed operations: a refusal must not reveal information the requester may not read.
 
-**Event stores** such as [KurrentDB](https://docs.kurrent.io/server/v26.2/quick-start/) offer ordered streams and [concurrency checks](https://docs.kurrent.io/clients/dotnet/v1.4/appending-events.html) in production. [CloudEvents](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md) describes a common format for event metadata. Governed Objects says which changes count as accepted history and requires authority before them. Event sourcing is permitted, not required.
+## Authorization and delegation
 
-**[Verifiable Credentials](https://www.w3.org/TR/vc-data-model-2.0/)** make claims tamper-evident and their issuer cryptographically verifiable. They offer identity and integrity that Governed Objects does not yet have. A credential is a claim, not a changing record with a lifecycle.
+**[Open Policy Agent](https://www.openpolicyagent.org/docs)** and **[Cedar](https://docs.cedarpolicy.com/)** decide whether a request is allowed; Cedar has a [formally verified specification](https://www.cncf.io/projects/cedar/). **[Zanzibar](https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/)** and systems it inspired, such as **[OpenFGA](https://openfga.dev/docs/fga)** and **[SpiceDB](https://authzed.com/docs/spicedb/getting-started/discovering-spicedb)**, compute permissions from relationships at very large scale. Governed Objects specifies authorization outcomes, not a policy language, so any of these can make the decisions inside a runtime.
 
-## Shared meaning
+**[XACML](https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html)** standardized a policy language and architecture. Commentators have attributed its limited adoption to [verbosity and tooling](https://www.manning.com/preview/authorization-in-action/chapter-8) and to [the cost of retrofitting existing applications](https://raysinnema.blog/2013/05/08/is-xacml-dead/), a real risk for this project too. **[AuthZEN](https://openid.net/specs/authorization-api-1_0.html)** standardizes how an application asks a decision point.
 
-**[FHIR](https://hl7.org/fhir/R5/overview.html)** in healthcare and **[OpenTravel](https://opentravel.org/)** in travel define domain data and messages, with adoption and depth this project does not have. Governed Objects is domain-neutral and complements them.
+**[Macaroons](https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/)**, **[Biscuit](https://www.biscuitsec.org/)** and **[UCAN](https://ucan.xyz/specification/)** let delegated authority only narrow, and enforce it cryptographically so it can be checked offline. Governed Objects' delegation profile requires the same narrowing but defines no cryptographic form for it. These are candidates for the identity and delegation layer it lacks.
 
-**[Apache Ossie (incubating)](https://ossie.apache.org/)** is a vendor-neutral specification for semantic layers and ontologies, with broad industry participation. It describes what data means. As of the review date, its [ontology document](https://github.com/apache/ossie/blob/main/ontology/ontology.md) defines concepts, relationships, constraints and derivations, but not actions, lifecycle, authorization or record history. Its [roadmap](https://github.com/apache/ossie/blob/main/ROADMAP.md) includes governance topics and may change that picture. The two look complementary: shared meaning on one side, governed change on the other.
+## Portability and ownership
 
-## Processes, agents and platforms
+**[Solid](https://solidproject.org/TR/protocol)** separates data from the applications that use it, with web identities, authentication that identifies both the person and the application, and access control. **[AT Protocol](https://atproto.com/specs/account)** goes further on portability: an account's identity is independent of its host, and its signed [repository](https://atproto.com/specs/repository) can move between independently run servers. Governed Objects has none of this protocol or identity machinery yet. Its focus is business lifecycle states, the rules for permitted change and a complete ordered history of accepted changes.
 
-**[Temporal](https://docs.temporal.io/temporal)** runs durable workflows, and **[BPMN](https://www.omg.org/spec/BPMN/)** describes processes. Governed Objects governs the record that many processes may change, and offers no durable execution.
+**[OASIS CMIS](https://docs.oasis-open.org/cmis/CMIS/v1.1/CMIS-v1.1.html)** defined a vendor-neutral contract for content repositories, including types, relationships, permissions and a change log, so applications could work across repositories. It is an earlier attempt at a similar goal for documents.
 
-**[Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)** connects AI models to tools. It recommends a human in the loop and leaves access control to servers. Gateway products add per-tool policy and approvals, and work with existing systems today. A gateway governs the call; Governed Objects governs the record, so the same rules apply to a person, an application or an agent going through the runtime. Anything that writes to an underlying system directly bypasses both. This project does not yet provide an MCP server.
+**[Hyperledger Fabric](https://hyperledger-fabric.readthedocs.io/en/latest/whatis.html)** and **[Daml](https://docs.canton.network/overview/learn/privacy-model)** let parties who don't fully trust each other share state under agreed rules, with consensus or per-party privacy. Governed Objects has one authority per object, and you have to trust whoever runs it. If the parties cannot, these are the better fit.
 
-**[Palantir Foundry Ontology](https://www.palantir.com/docs/foundry/action-types/overview)** has [action types](https://www.palantir.com/docs/foundry/action-types/submission-criteria) that govern edits to typed objects, with an [action log](https://www.palantir.com/docs/foundry/action-types/action-log). It is conceptually close and far more mature as a product. Governed Objects is an open specification intended to work independently of any one vendor's platform.
+**[Verifiable Credentials](https://www.w3.org/TR/vc-data-model-2.0/)** make claims tamper-evident and their issuer cryptographically verifiable. A credential is a claim, not a changing record with a lifecycle. **[W3C PROV](https://www.w3.org/TR/prov-dm/)** offers a provenance vocabulary; Governed Objects does not yet define one.
+
+## Meaning, processes and agents
+
+**[Apache Ossie (incubating)](https://ossie.apache.org/)** is a vendor-neutral specification for semantic layers and ontologies. As of the review date, its [ontology document](https://github.com/apache/ossie/blob/main/ontology/ontology.md) does not cover actions, lifecycle, authorization or record history. The two look complementary.
+
+**[Temporal](https://docs.temporal.io/temporal)** runs durable workflows, and **[BPMN](https://www.omg.org/spec/BPMN/)** describes processes. Governed Objects governs the record that many processes may change.
+
+**[Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)** connects AI models to tools and leaves access control to servers; [gateway products](https://docs.digitalocean.com/products/managed-agents/action-gateway/concepts/tool-policies/) add per-tool policy and approvals. **[CaMeL](https://arxiv.org/abs/2503.18813)** keeps untrusted data from changing an agent's control flow. Governed Objects' agent profile is thin: agents act as ordinary actors, their identity is bound outside model output, a proposal grants no authority, and history does not depend on model traces. It governs the record rather than the call, and does not yet provide an MCP server.
 
 ## Other "governed object" language
 
