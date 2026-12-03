@@ -44,7 +44,7 @@ Implementation freedom is intentional. A conforming implementation may choose it
 
 ## Draft2.1 Relationship Implementation Status
 
-This section is non-normative. It records what source inspection and probes recorded in an analysis document (not published) showed about the unchanged reference runtimes. It is not a conformance result: no draft2.1 conformance target exists yet.
+This section is non-normative. It records what source inspection and probes recorded in an internal analysis showed about the unchanged reference runtimes. It is not a conformance result: no draft2.1 conformance target exists yet.
 
 | Behavior | Python reference runtime (draft2 baseline) | Go reference runtime (draft2 baseline) |
 | --- | --- | --- |

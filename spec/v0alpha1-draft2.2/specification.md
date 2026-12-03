@@ -16,16 +16,16 @@
 
 It also defines an optional [Portable Restoration Continuity Profile](profiles/portable-restoration-continuity.md). The profile has Exporter and Restorer roles. It defines what it means for another implementation to restore an object's complete history and exact Object Version values and then continue governed operation under a declared single-authority handoff. Moving an object between two implementations also requires out-of-band agreement on encoding, type semantics, governance resolution, and other prerequisites the profile lists.
 
-The decision basis is the approved synthesis and decision closure of the interchange analysis (not published). Requirement-level traceability is in the Decision Traceability and Revision Map documents (not published); every requirement identifier is listed in the [requirement inventory](requirement-inventory.json).
+The decision basis is the approved internal synthesis and decision closure of the interchange analysis. Every requirement identifier is listed in the [requirement inventory](requirement-inventory.json).
 
 Draft2.2 improves semantic precision but does not establish wire-level interoperability, interchange interoperability, formal conformance certification, or production stability. The Portable Restoration Continuity Profile is a semantic profile, not a wire protocol, and defines no encoding. An open Core conformance suite (0.1.0) exists at <https://github.com/governedobjects/governed-objects-conformance> and has been run against both runtimes, with results recorded by the suite. Conformance claims follow [TRADEMARKS.md](../../TRADEMARKS.md) and name the suite version. This specification itself declares no implementation conformant.
 
-Earlier architecture documents (not published) provide evidence and historical context. Where an older architecture document conflicts with this draft, `spec/v0alpha1-draft2.2/` defines the `v0alpha1 draft2.2` claim; the conflict remains relevant evidence for gap analysis.
+Earlier internal architecture documents provide evidence and historical context. Where an older architecture document conflicts with this draft, `spec/v0alpha1-draft2.2/` defines the `v0alpha1 draft2.2` claim; the conflict remains relevant evidence for gap analysis.
 
 ## Relationship to Draft2.1
 
-- **Draft2.1 remains frozen.** `v0alpha1 draft2.1` (earlier draft, not published) is unchanged and remains the definition of a `v0alpha1 draft2.1` claim. Draft2.2 neither amends it nor reclassifies any implementation's draft2.1 status.
-- **Identifiers are stable.** No draft2.1 requirement is removed, renumbered, or renamed. Six Core requirements are new. Each changed requirement is classified CLARIFIED or MATERIALLY_CHANGED in the [Change Log](change-log.md) and the Revision Map (not published).
+- **Draft2.1 remains frozen.** `v0alpha1 draft2.1` is unchanged and remains the definition of a `v0alpha1 draft2.1` claim. Draft2.2 neither amends it nor reclassifies any implementation's draft2.1 status.
+- **Identifiers are stable.** No draft2.1 requirement is removed, renumbered, or renamed. Six Core requirements are new. Each changed requirement is classified CLARIFIED or MATERIALLY_CHANGED in the [Change Log](change-log.md).
 - **Some draft2.1-conforming behavior is not draft2.2-conforming.** Examples include reissuing an earlier Object Version when an earlier state recurs, and reporting a stale-version conflict to a requester that can neither read the object nor perform the operation. See the [compatibility notes](change-log.md#compatibility).
 - **Portable restoration is optional.** Core requires no export, restoration, or runtime replacement. It constrains their meaning only where they occur or are claimed. The Portable Restoration Continuity Profile is claimed separately and by role.
 - **Separate labels.** Draft2, draft2.1, and draft2.2 results are reported and labeled separately (`CONF-CLAIM-001`).
@@ -33,7 +33,7 @@ Earlier architecture documents (not published) provide evidence and historical c
 
 ## Relationship to Draft2
 
-- **Draft2 remains frozen.** `v0alpha1 draft2` (earlier draft, not published) is unchanged and remains the definition of a `v0alpha1 draft2` claim.
+- **Draft2 remains frozen.** `v0alpha1 draft2` is unchanged and remains the definition of a `v0alpha1 draft2` claim.
 - **Draft2.1 added normative relationship-set semantics**, which draft2.2 carries forward unchanged. Behavior that draft2 permitted, such as accepting a duplicate relationship addition as a second edge, remains conformant to draft2 but not to draft2.1 or draft2.2.
 - Draft2 incorporated findings from a Go Core implementation, separately written by the specification's maintainer, and a semantic differential review against the originating Python reference runtime. That evidence is carried forward unchanged. Neither implementation is the specification, and neither is declared conformant merely because it supplied evidence.
 

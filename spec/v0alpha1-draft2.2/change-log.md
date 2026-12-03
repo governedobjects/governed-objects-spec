@@ -4,22 +4,24 @@
 **Revision:** draft2.2  
 **Status:** Normative-change evidence record
 
-Adversarial-review corrections are recorded in the Review Log (not published).
+Draft2.2 includes corrections from an internal adversarial review.
 
-This record covers the changes from `v0alpha1 draft2.1` to **Governed Objects Specification v0alpha1 Draft 2.2**. The draft2-to-draft2.1 change log is part of the frozen draft2.1 specification (earlier draft, not published). It is not repeated here.
+Editorial cleanup, 2026-12-03: references to unpublished documents were removed or rephrased, and a quick start was added to the repository README. No requirement changed.
 
-Per-requirement detail is in the Revision Map (not published) and the machine-readable [requirement inventory](requirement-inventory.json). Decision-level detail is in Decision Traceability (not published).
+This record covers the changes from `v0alpha1 draft2.1` to **Governed Objects Specification v0alpha1 Draft 2.2**. The draft2-to-draft2.1 change log is part of the frozen draft2.1 specification. It is not repeated here.
+
+Per-requirement detail is in the machine-readable [requirement inventory](requirement-inventory.json).
 
 ## Revision Statement
 
-- **Draft2.1 remains frozen.** `v0alpha1 draft2.1` (earlier draft, not published) is unchanged. Draft2.2 is a separate, complete, self-contained revision in `spec/v0alpha1-draft2.2/`.
+- **Draft2.1 remains frozen.** `v0alpha1 draft2.1` is unchanged. Draft2.2 is a separate, complete, self-contained revision in `spec/v0alpha1-draft2.2/`.
 - **Minimum semantic change.** Draft2.2 adds the Core rules that experimental portable-restoration evidence between two runtimes showed to be missing or ambiguous. It adds one optional profile. Nothing else in draft2.1 is reorganized.
 - **Stable identifiers.** No draft2.1 requirement is removed, renumbered, or retitled. Changed requirements keep their identifiers. Unchanged requirements keep byte-identical normative text, except `TYPE-ID-001`, whose only change is the revision label.
 - **No blanket backward compatibility.** Some draft2.1-conforming behavior does not conform to draft2.2 ([Compatibility](#compatibility)).
 - **Separate labels.** Draft2, draft2.1, and draft2.2 results are labeled separately (`CONF-CLAIM-001`).
 - **Not final.** Draft2.2 is proposed for review. It is not final, frozen, or certified. The new profile is a semantic profile, not a wire protocol, and no interoperability is claimed.
 - **Draft3 excluded.** Graph-dependent governance, cross-object dependency semantics, and multi-object transactions are not included ([Draft 3 Boundary](#draft-3-boundary)).
-- **Decision basis.** The interchange synthesis and its decision closure, which concluded "READY TO DRAFT 2.2". They are not published. They rest on frozen earlier interchange evidence, and on executed closure probes against the draft2.1 baseline and later interchange runtime snapshots.
+- **Decision basis.** An internal interchange synthesis and its decision closure, which concluded "READY TO DRAFT 2.2". They rest on frozen earlier interchange evidence, and on executed closure probes against the draft2.1 baseline and later interchange runtime snapshots.
 
 ## Evidence Standard
 
@@ -66,12 +68,12 @@ Core: 60 draft2.1 Core requirements, plus 6 new. Profiles: 36 draft2.1 profile r
 
 The closure estimated 76 unchanged, 16 clarified, 4 materially changed, and 5 new Core. Draft2.2 differs in two deliberate ways:
 
-- **Three fewer clarifications.** The closure's 16 clarified requirements include `CON-CONFLICT-001`, `CORE-EVOL-001`, `PORT-RUNTIME-001`, and `PORT-EVOL-001`. Of these, `CON-CONFLICT-001` is clarified in draft2.2, but for a different reason than the synthesis gave: to resolve the stale-and-unauthorized contradiction. The synthesis's note about historical and never-issued tokens is carried in prose. The other three keep byte-identical text. Their proposed clarifications were pointers or notes that do not change obligations, so they are carried in prose (Revision Map, not published). The type-binding clarification proposed for `PORT-EVOL-001` is placed in `TYPE-BIND-001`, which already governs binding changes.
+- **Three fewer clarifications.** The closure's 16 clarified requirements include `CON-CONFLICT-001`, `CORE-EVOL-001`, `PORT-RUNTIME-001`, and `PORT-EVOL-001`. Of these, `CON-CONFLICT-001` is clarified in draft2.2, but for a different reason than the synthesis gave: to resolve the stale-and-unauthorized contradiction. The synthesis's note about historical and never-issued tokens is carried in prose. The other three keep byte-identical text. Their proposed clarifications were pointers or notes that do not change obligations, so they are carried in prose. The type-binding clarification proposed for `PORT-EVOL-001` is placed in `TYPE-BIND-001`, which already governs binding changes.
 - **One more new Core requirement.** The closure's "disclosure-safe rejection" rule combined a MUST with an authorization-first SHOULD. Draft2.2 states the SHOULD separately as `AUTH-ORDER-001`, so that the MUST and the SHOULD can be tested and reported separately. No additional obligation results.
 
 ### Inherited Requirements with Unchanged Wording (79)
 
-These requirements keep byte-identical normative text: the 78 listed by file in the Revision Map (not published). `TYPE-ID-001` changes only `v0alpha1 draft2.1` to `v0alpha1 draft2.2`.
+Of these, 78 keep byte-identical normative text; the [requirement inventory](requirement-inventory.json) records the file and status of each. `TYPE-ID-001` changes only `v0alpha1 draft2.1` to `v0alpha1 draft2.2`.
 
 ### Clarified Requirements (13)
 
@@ -107,32 +109,32 @@ Each clarification states what draft2.1 intended or left ambiguous. Some make pr
 ### `CON-UNIQUE-001` — Revision-unique Object Version
 
 Within one Canonical Identity, an Object Version identifies at most one accepted revision over the identity's lifetime, including when state returns to an earlier value and for restored history. It constrains equality only. It does not require numeric, ordered, monotonic, or sortable tokens, or any allocation method.
-**Basis:** the interchange synthesis and decision closure (not published). Theoretical break T1.
+**Basis:** the internal interchange synthesis and decision closure. Theoretical break T1.
 
 ### `CORE-LINEAGE-001` — One Canonical History lineage
 
 Accepted revisions form one lineage from the creation or baseline revision. Every exposed Object Version is that of a revision on it, and each revision has exactly one Object Version. Operational-Metadata-only operations produce no new Object Version. No implementation, alone or cooperating, produces a second lineage. No mechanism is prescribed.
-**Basis:** the interchange synthesis and decision closure (not published). Breaks E5, T2, T3.
+**Basis:** the internal interchange synthesis and decision closure. Breaks E5, T2, T3.
 
 ### `AUTH-DISCLOSE-001` — Disclosure-safe rejection
 
 Clause 1: no protected information in rejection content for non-readers. Clause 2: no outcome variation with protected information for requesters that can neither read nor perform the operation. It applies to read, query, and mutation. Existence concealment is not required.
-**Basis:** the interchange synthesis and decision closure (not published). Breaks E1 to E4.
+**Basis:** the internal interchange synthesis and decision closure. Breaks E1 to E4.
 
 ### `AUTH-ORDER-001` — Authorization-first evaluation (SHOULD)
 
 Establish authority before disclosure-capable checks. Other orders conform if `AUTH-DISCLOSE-001` holds.
-**Basis:** the interchange synthesis and decision closure (not published).
+**Basis:** the internal interchange synthesis and decision closure.
 
 ### `PORT-RESTORE-001` — Restoration is not a canonical change (conditional)
 
 Where restoration is performed: no history entry, no new revision, and no attribution to historical actors. Restoration is not required.
-**Basis:** the interchange synthesis and decision closure (not published).
+**Basis:** the internal interchange synthesis and decision closure.
 
 ### `PORT-PRESERVE-001` — Faithful preservation or explicit refusal (conditional)
 
 Where preservation is claimed: preserve faithfully or refuse with a reason. There is no silent omission, truncation, normalization, coercion, reordering, reinterpretation, or replacement. A declared and identified limitation is not silent.
-**Basis:** the interchange synthesis and decision closure (not published).
+**Basis:** the internal interchange synthesis and decision closure.
 
 ## New Optional Profile: Portable Restoration Continuity (19)
 
@@ -162,12 +164,12 @@ Where preservation is claimed: preserve faithfully or refuse with a reason. Ther
 - **relationships.md:** revision label and evidence qualification.
 - **portability.md:** the "Object Version mapping unresolved" paragraph is replaced by "Object Version Across Export and Restoration". New "Restoration and Preservation" section. The encoding status states that no normative wire format exists.
 - **provider-binding.md:** binding and detachment are operational. Detach authority is undefined.
-- **conformance.md:** draft2.2 candidates point to the Conformance Plan (not published), with draft2.2 result labeling.
+- **conformance.md:** a "Draft2.2 Candidates" note and draft2.2 result labeling are added.
 - **open-questions.md:** new "Draft2.2 Deferred Issues" section. The Object Version mapping row is marked partly resolved. The tensions and "must not be frozen" list are updated.
 - **implementation-notes.md:** new "Draft2.2 Known Runtime Status" section.
-- **Historical evidence documents** (three historical evidence documents, not published): header and a draft2.2 note only. Bodies are unchanged.
+- **Historical evidence documents** (three internal documents): header and a draft2.2 note only. Bodies are unchanged.
 - **Other profile documents:** revision header only.
-- **New documents:** the profile, Revision Map, Decision Traceability and Conformance Plan (not published), and [requirement-inventory.json](requirement-inventory.json).
+- **New documents:** the profile, [requirement-inventory.json](requirement-inventory.json), and internal working records (revision map, decision traceability and conformance plan).
 
 ## Compatibility
 

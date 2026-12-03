@@ -70,7 +70,7 @@ Candidates 8 and 9 are conditional on replay and export claims respectively. Can
 
 ### Draft2.2 Candidates
 
-Draft2.2 candidates for the new and changed Core requirements and for the [Portable Restoration Continuity Profile](profiles/portable-restoration-continuity.md) are listed in the Conformance Plan (not published). They are planning material, not executable scenarios. Draft2.2 changes no draft2.1 candidate above. Candidate 5's outcome invariance is now also required by `AUTH-DISCLOSE-001`.
+Draft2.2 candidates for the new and changed Core requirements and for the [Portable Restoration Continuity Profile](profiles/portable-restoration-continuity.md) exist as internal planning material and are not listed here. That material is not a set of executable scenarios. Draft2.2 changes no draft2.1 candidate above. Candidate 5's outcome invariance is now also required by `AUTH-DISCLOSE-001`.
 
 ### Draft2, Draft2.1, and Draft2.2 Results
 

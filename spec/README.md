@@ -2,13 +2,13 @@
 
 This directory contains experimental specification work for the Governed Object model.
 
-Documents marked *(not published)* are internal working records; the published revision is self-contained without them.
+Earlier drafts and the project's internal working records are not published. Where this revision cites them, or internal analysis, as evidence or as a basis for decisions, readers cannot check that material from this repository. The published revision is self-contained without it.
 
 Draft navigation:
 
-- `v0alpha1 draft1` (earlier draft, not published) — historical first extraction from the Python reference runtime
-- `v0alpha1 draft2` (earlier draft, not published) — historical two-implementation clarification revision
-- `v0alpha1 draft2.1` (earlier draft, not published) — historical portable relationship-set revision
+- `v0alpha1 draft1` — historical first extraction from the Python reference runtime
+- `v0alpha1 draft2` — historical two-implementation clarification revision
+- `v0alpha1 draft2.1` — historical portable relationship-set revision
 - [`v0alpha1 draft2.2`](v0alpha1-draft2.2/specification.md) — current v0alpha1 draft
 
 ## Status

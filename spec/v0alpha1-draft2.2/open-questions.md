@@ -97,7 +97,7 @@ These matters are outside draft2.1 normative scope. Draft2.1 does not resolve th
 
 | Question | Why unresolved / missing evidence | Useful next experiment |
 | --- | --- | --- |
-| Cross-runtime object transfer | Experimental interchange between the two runtimes informed draft2.2, but no normative encoding exists, and the Core conformance suite has no Portable Restoration Continuity target | Build a draft2.2 target that exercises the Portable Restoration Continuity Profile (Conformance Plan, not published) |
+| Cross-runtime object transfer | Experimental interchange between the two runtimes informed draft2.2, but no normative encoding exists, and the Core conformance suite has no Portable Restoration Continuity target | Build a draft2.2 target that exercises the Portable Restoration Continuity Profile |
 | Independent interoperability | Clean-room Go provides semantic evidence, but no wire exchange exists and the conformance suite has no cross-runtime exchange target | Run shared black-box scenarios and interchange fixtures across both runtimes |
 | Executable conformance interface | The Core conformance suite defines a language-neutral adapter protocol (newline-delimited JSON over standard input and output), but this specification does not standardize an executable interface | Compare black-box HTTP, fixture-driven process, and adapter-based harness designs |
 | Capability declaration encoding | Profiles can be named semantically, but no endpoint/document is defined | Test static conformance manifests before defining a network API |

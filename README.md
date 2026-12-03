@@ -4,6 +4,60 @@ The Governed Objects Specification defines portable semantics for organization-o
 
 **Status:** `v0alpha1 draft2.2` is an Experimental Draft. It is not final, frozen or certified. It does not establish wire-level interoperability or production stability, and the specification itself declares no implementation conformant.
 
+## Quick start
+
+The specification and the runtimes are experimental. This example shows the Python runtime, which is not the specification. It requires Python 3.11 or later.
+
+```sh
+pip install governed-objects
+```
+
+It defines a type, creates two actors, and performs one accepted and one denied create:
+
+```python
+from pathlib import Path
+
+from governed_objects.applications.registry import ApplicationRegistry
+from governed_objects.domain.command import CreateObject
+from governed_objects.domain.models import Actor, ActorType
+from governed_objects.persistence.sqlite import SQLiteStore
+from governed_objects.providers.registry import ProviderRegistry
+from governed_objects.runtime.runtime import GovernedObjectRuntime
+from governed_objects.types.extensions import TypeExtensionRegistry
+from governed_objects.types.registry import TypeRegistry
+from governed_objects.types.schema import FieldSchema, ObjectTypeDefinition
+
+types = TypeRegistry()
+types.register(ObjectTypeDefinition(
+    kind="example.widget", initial_state="active",
+    states={"active": {}},
+    fields={"label": FieldSchema(type="string", required=True)},
+    actions={"create": {"requires": ["widget.create"]}},
+    read_requires=["widget.read"],
+))
+
+store = SQLiteStore(Path(":memory:"))
+runtime = GovernedObjectRuntime.configured(
+    store=store, type_registry=types, adapters=[],
+    extension_registry=TypeExtensionRegistry(), providers=ProviderRegistry(),
+    application_registry=ApplicationRegistry(),
+)
+
+writer = Actor(id="writer", type=ActorType.SERVICE, capabilities=["widget.create", "widget.read"])
+result = runtime.execute(CreateObject("w-1", "example.widget", {"label": "first"}), actor=writer)
+print("accepted create:", result.decision, result.object_version)
+# accepted create: ALLOW 1
+
+stranger = Actor(id="stranger", type=ActorType.SERVICE)
+result = runtime.execute(CreateObject("w-2", "example.widget", {"label": "second"}), actor=stranger)
+print("denied create:", result.decision, result.deny_reason)
+# denied create: DENY ACTOR_CAPABILITY_MISSING
+
+store.close()
+```
+
+To go further, see the [Python runtime](https://github.com/governedobjects/governed-objects-python), the [Go runtime](https://github.com/governedobjects/governed-objects-go) and the [conformance suite](https://github.com/governedobjects/governed-objects-conformance).
+
 ## Contents
 
 - [Current revision: v0alpha1 draft2.2](spec/v0alpha1-draft2.2/specification.md) — status, scope, profiles and document map

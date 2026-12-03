@@ -90,4 +90,4 @@ Non-canonical unless separately accepted:
 
 ## Known Tension
 
-The reference runtime stores accepted events, denials, conflicts, and read audits through one event model and filters accepted events during replay. It also falls back to stored materialized state for types without a registered reducer. The Go experiment uses a creation-led event fold. Both architectures remain permitted when they satisfy the baseline, content, order, and replay semantics above. See the Reference Runtime Gap Analysis (not published).
+The reference runtime stores accepted events, denials, conflicts, and read audits through one event model and filters accepted events during replay. It also falls back to stored materialized state for types without a registered reducer. The Go experiment uses a creation-led event fold. Both architectures remain permitted when they satisfy the baseline, content, order, and replay semantics above. These observations of the two runtimes come from internal analysis.
