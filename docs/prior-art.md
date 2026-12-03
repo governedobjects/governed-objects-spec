@@ -65,7 +65,7 @@ None of the possible relationships has been built or tested.
 
 ## Other "governed object" language
 
-Other independent efforts, including research-stage and patent-pending work, use similar "governed object" language. Governed Objects is an Apache-2.0 specification with two implementations and an open conformance suite.
+Other independent efforts, including research-stage work, use similar "governed object" language. Governed Objects is an Apache-2.0 specification with two implementations and an open conformance suite.
 
 ## What Governed Objects does not yet do
 
