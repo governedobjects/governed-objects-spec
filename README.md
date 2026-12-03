@@ -9,6 +9,7 @@ The Governed Objects Specification defines portable semantics for organization-o
 - [Current revision: v0alpha1 draft2.2](spec/v0alpha1-draft2.2/specification.md) — status, scope, profiles and document map
 - [Specification directory overview](spec/README.md)
 - [Project principles](PRINCIPLES.md) and [governance](GOVERNANCE.md)
+- [Prior art and related work](docs/prior-art.md) (non-normative) — how Governed Objects compares with policy engines, data protocols, ledgers and agent tooling
 
 ## Related repositories
 
